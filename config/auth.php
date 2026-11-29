@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+if (($_ENV['APP_ENV'] ?? 'local') === 'production') {
+    ini_set('display_errors', '0');
+}
 
 // Response JSON seragam untuk semua endpoint auth
 function authJson(int $status, array $payload): void {

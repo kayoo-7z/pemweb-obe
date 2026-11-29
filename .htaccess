@@ -1,0 +1,5 @@
+# MODUL 14: blokir file sensitif dan daftar folder
+<FilesMatch "^(\.env.*|composer\.(json|lock)|.*\.sql|.*\.md|.*\.http)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

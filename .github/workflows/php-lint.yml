@@ -1,0 +1,21 @@
+name: PHP Syntax Check
+on: [push, pull_request]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+
+      - name: Syntax check semua file PHP
+        run: find . -name "*.php" -not -path "./vendor/*" -print0 | xargs -0 -n1 php -l
+
+      - name: Validasi composer.json
+        run: composer validate --no-check-publish
+
+      - name: Validasi JSON data
+        run: php -r 'json_decode(file_get_contents("data/users.json"), false, 512, JSON_THROW_ON_ERROR); echo "JSON OK\n";'

@@ -8,6 +8,12 @@ try {
     // Pengamanan jika .env tidak terbaca
 }
 
+// MODUL 14: pengaturan error sesuai environment
+if (($_ENV['APP_ENV'] ?? 'local') === 'production') {
+    ini_set('display_errors', '0');   // detail error tidak dikirim ke pengguna
+}
+ini_set('log_errors', '1');           // detail tetap dicatat di log server
+
 function envRequired(string $key): string {
     $value = $_ENV[$key] ?? $_SERVER[$key] ?? '';
     if ($value === '') {
