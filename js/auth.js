@@ -55,7 +55,7 @@ function render(user) {
 
 async function loadMe() {
   try {
-    const res = await fetch(`${API}/me.php`, {
+    const res = await fetch(`${API}/me.php?optional=1`, {
       credentials: 'same-origin',
       headers: { Accept: 'application/json' }
     });

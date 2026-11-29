@@ -9,6 +9,14 @@ try {
         authError(405, 'METHOD_NOT_ALLOWED', 'Gunakan method GET');
     }
 
+    // MODUL 14: mode opsional supaya halaman publik tidak memicu 401 di Console
+    if (($_GET['optional'] ?? '') === '1') {
+        startSecureSession();
+        if (empty($_SESSION['user_id'])) {
+            authJson(200, ['success' => true, 'data' => null]);
+        }
+    }
+
     $userId = requireLogin();
 
     // Hanya kolom aman: TIDAK memilih password_hash

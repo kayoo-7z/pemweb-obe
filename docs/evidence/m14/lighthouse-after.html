@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal inventaris laboratorium Teknik Komputer">
+  <title>WebLab - Inventaris Laboratorium</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+  <header>
+    <a href="#main">Lewati ke konten utama</a>
+    <h1>WebLab</h1>
+    <nav aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#form-section">Form Alat</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#kontak">Kontak</a>
+      <a href="#api-section">Dashboard</a>
+
+      <button id="theme-button" type="button">🌙 Tema</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="beranda">
+      <h2>Selamat Datang di WebLab</h2>
+      <!-- Alt 1: Informatif (Gambar 1) -->
+      <img src="asset/laboratorium.jpg" alt="Suasana ruang Laboratorium Teknik Komputer" width="678" height="452" fetchpriority="high">
+      <p>WebLab adalah sistem manajemen dan pemantauan inventaris resmi Laboratorium Teknik Komputer. Portal ini mempermudah mahasiswa dan asisten lab dalam mengelola peminjaman alat, mengecek ketersediaan komponen hardware, serta memantau kondisi perangkat praktikum secara real-time.</p>
+    </section>
+
+    <section id="inventaris-section">
+      <h2>Daftar Inventaris Alat</h2>
+
+      <div class="controls-container">
+        <!-- Filter Kondisi -->
+        <div class="filter-buttons">
+          <button data-filter="Semua" class="active">Semua</button>
+          <button data-filter="Baik">Baik</button>
+          <button data-filter="Perlu Cek">Perlu Cek</button>
+          <button data-filter="Rusak">Rusak</button>
+        </div>
+
+        <!-- Input Pencarian Real-time -->
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Cari nama alat..." aria-label="Cari nama alat" />
+        </div>
+
+        <!-- Limit Tampilan per Halaman -->
+        <div class="limit-box">
+          <label for="page-limit">Tampilkan:</label>
+          <select id="page-limit">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="daftar-alat" class="services-grid"></div>
+    </section>
+
+        <!-- ===== MODUL 6: FORM TAMBAH DATA ALAT ===== -->
+    <section id="form-section">
+      <h2>Form Data Alat</h2>
+      <p id="form-petunjuk">Kolom bertanda * wajib diisi.</p>
+
+      <!-- Error summary (Latihan B PPT) -->
+      <div id="error-summary" class="error-summary" tabindex="-1" hidden></div>
+
+      <form id="form-alat" novalidate aria-describedby="form-petunjuk">
+
+        <div class="form-group">
+          <label for="nama">Nama alat *</label>
+          <input type="text" id="nama" name="nama" required minlength="3"
+                 autocomplete="off" aria-describedby="error-nama">
+          <small id="error-nama" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="kategori">Kategori *</label>
+          <select id="kategori" name="kategori" required aria-describedby="error-kategori">
+            <option value="">-- Pilih kategori --</option>
+            <option value="Mikrokontroler">Mikrokontroler</option>
+            <option value="Pengukuran">Pengukuran</option>
+            <option value="Jaringan">Jaringan</option>
+          </select>
+          <small id="error-kategori" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="jumlah">Jumlah (unit) *</label>
+          <input type="number" id="jumlah" name="jumlah" required min="0" max="1000" step="1"
+                 inputmode="numeric" aria-describedby="error-jumlah">
+          <small id="error-jumlah" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="kondisi">Kondisi *</label>
+          <select id="kondisi" name="kondisi" required aria-describedby="error-kondisi">
+            <option value="">-- Pilih kondisi --</option>
+            <option value="Baik">Baik</option>
+            <option value="Perlu Cek">Perlu Cek</option>
+            <option value="Rusak">Rusak</option>
+          </select>
+          <small id="error-kondisi" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="tanggal">Tanggal perolehan *</label>
+          <input type="date" id="tanggal" name="tanggal" required aria-describedby="error-tanggal">
+          <small id="error-tanggal" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="catatan">Catatan (opsional, maks. 200 karakter)</label>
+          <textarea id="catatan" name="catatan" rows="3" aria-describedby="error-catatan"></textarea>
+          <small id="error-catatan" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group form-check">
+          <input type="checkbox" id="setuju" name="setuju" required aria-describedby="error-setuju">
+          <label for="setuju">Saya menyatakan data di atas benar *</label>
+          <small id="error-setuju" class="error" aria-live="polite"></small>
+        </div>
+
+        <button type="submit" class="btn-detail">Validasi Data</button>
+      </form>
+
+      <p id="form-status" role="status" aria-live="polite"></p>
+
+      <div id="preview-data" class="preview-box" hidden>
+        <h3>Preview Data (belum dikirim ke server)</h3>
+        <dl id="preview-list"></dl>
+      </div>
+    </section>
+
+        <!-- ===== MODUL 7: DASHBOARD API ===== -->
+    <section id="api-section">
+      <h2>Dashboard Peminjam (REST API)</h2>
+      <p>Data diambil dari REST API menggunakan Fetch, JSON, dan async/await.</p>
+
+      <div class="api-controls">
+        <div class="api-search">
+          <label for="api-search">Cari peminjam</label>
+          <input type="search" id="api-search" placeholder="Cari nama atau email..." autocomplete="off" disabled>
+        </div>
+        <button type="button" id="api-reload" class="btn-detail">Muat Ulang</button>
+      </div>
+
+      <!-- Loading / status -->
+      <div class="api-status">
+        <span id="api-spinner" class="spinner" aria-hidden="true" hidden></span>
+        <p id="api-message" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Error state + retry -->
+      <div id="api-error" class="api-error" role="alert" hidden>
+        <p id="api-error-text"></p>
+        <button type="button" id="api-retry" class="btn-detail">Coba Lagi</button>
+      </div>
+
+      <!-- Ringkasan dashboard -->
+      <div id="api-stats" class="api-stats" hidden>
+        <div class="stat"><span class="stat-value" id="stat-total">0</span><span>Total data</span></div>
+        <div class="stat"><span class="stat-value" id="stat-shown">0</span><span>Ditampilkan</span></div>
+        <div class="stat"><span class="stat-value" id="stat-source">-</span><span>Sumber data</span></div>
+      </div>
+
+      <!-- Empty state -->
+      <p id="api-empty" class="api-empty" hidden></p>
+
+      <!-- Success state: kartu data -->
+      <div id="api-output" class="services-grid" aria-busy="false"></div>
+    </section>
+
+    <!-- ===== MODUL 12: AKUN (LOGIN / REGISTER / LOGOUT) ===== -->
+    <section id="auth-section">
+      <h2>Akun</h2>
+      <div id="user-bar" hidden>
+        <p>Masuk sebagai <strong id="user-name"></strong> (peran: <span id="user-role"></span>)</p>
+        <button type="button" id="logout-btn" class="btn-detail">Keluar</button>
+      </div>
+
+      <div id="guest-box" class="auth-grid">
+        <form id="login-form" novalidate>
+          <h3>Masuk</h3>
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn-detail">Masuk</button>
+        </form>
+
+        <form id="register-form" novalidate>
+          <h3>Daftar akun baru</h3>
+          <div class="form-group">
+            <label for="reg-nama">Nama</label>
+            <input type="text" id="reg-nama" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password (min. 8 karakter)</label>
+            <input type="password" id="reg-password" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn-detail">Daftar</button>
+        </form>
+      </div>
+
+      <p id="auth-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ===== MODUL 11: CRUD FULL-STACK ===== -->
+    <section id="crud-section" hidden>
+      <h2>Kelola Data Alat (CRUD)</h2>
+      <p>Data tersimpan di database MySQL melalui REST API.</p>
+
+      <form id="crud-form" novalidate>
+        <input type="hidden" id="crud-id">
+
+        <div class="form-group">
+          <label for="crud-nama">Nama alat *</label>
+          <input type="text" id="crud-nama" autocomplete="off" aria-describedby="crud-error-nama">
+          <small id="crud-error-nama" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="crud-kategori">Kategori *</label>
+          <select id="crud-kategori" aria-describedby="crud-error-kategori">
+            <option value="">-- Pilih kategori --</option>
+            <option>Mikrokontroler</option>
+            <option>Pengukuran</option>
+            <option>Jaringan</option>
+            <option>Hardware</option>
+          </select>
+          <small id="crud-error-kategori" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="crud-jumlah">Jumlah *</label>
+          <input type="number" id="crud-jumlah" step="1" aria-describedby="crud-error-jumlah">
+          <small id="crud-error-jumlah" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="crud-kondisi">Kondisi *</label>
+          <select id="crud-kondisi" aria-describedby="crud-error-kondisi">
+            <option>Baik</option>
+            <option>Perlu Cek</option>
+            <option>Rusak</option>
+          </select>
+          <small id="crud-error-kondisi" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="crud-actions">
+          <button type="submit" id="crud-submit" class="btn-detail">Simpan</button>
+          <button type="button" id="crud-cancel" class="btn-detail" hidden>Batal Edit</button>
+        </div>
+      </form>
+
+      <p id="crud-status" role="status" aria-live="polite"></p>
+
+      <div class="crud-toolbar">
+        <input type="search" id="crud-search" placeholder="Cari nama alat..." aria-label="Cari nama alat">
+        <select id="crud-filter" aria-label="Filter kategori">
+          <option value="">Semua kategori</option>
+          <option>Mikrokontroler</option>
+          <option>Pengukuran</option>
+          <option>Jaringan</option>
+          <option>Hardware</option>
+        </select>
+      </div>
+
+      <p id="crud-loading" hidden>Memuat data...</p>
+      <div class="crud-table-wrap">
+        <table class="crud-table">
+          <thead>
+            <tr><th>ID</th><th>Nama</th><th>Kategori</th><th>Jumlah</th><th>Kondisi</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="crud-tbody"></tbody>
+        </table>
+      </div>
+      <p id="crud-empty" hidden>Tidak ada data yang cocok.</p>
+
+      <div class="crud-pager">
+        <button type="button" id="crud-prev" class="btn-detail">« Sebelumnya</button>
+        <span id="crud-pageinfo"></span>
+        <button type="button" id="crud-next" class="btn-detail">Berikutnya »</button>
+      </div>
+    </section>    
+
+ <section id="layanan">
+      <h2>Layanan Utama Kami</h2>
+      
+      <div class="services-grid">
+        <article class="card">
+          <h3>Pencatatan Peralatan</h3>
+          <!-- Gambar 3 (Sudah Ada) -->
+          <img src="asset/peralatan.jpg" alt="Papan mikrokontroler Arduino Uno dalam kondisi baik" width="514" height="389" loading="lazy">
+          <p>Mencatat seluruh data modul, komponen elektronik, dan perangkat keras laboratorium beserta status kondisinya secara akurat.</p>
+        </article>
+
+        <article class="card">
+          <h3>Peminjaman Alat</h3>
+          <!-- TAMBAHKAN GAMBAR BARU DI SINI -->
+          <img src="asset/peminjaman.jpg" alt="Proses peminjaman alat praktikum" width="678" height="452" loading="lazy">
+          <p>Layanan pengajuan pinjam alat praktikum secara daring untuk mendukung kegiatan penelitian dan pengerjaan tugas akhir mahasiswa.</p>
+        </article>
+
+        <article class="card">
+          <h3>Laporan Kerusakan</h3>
+          <!-- TAMBAHKAN GAMBAR BARU DI SINI -->
+          <img src="asset/kerusakan.jpg" alt="Pemeriksaan kondisi hardware laboratorium" width="738" height="414" loading="lazy">
+          <p>Fasilitas pelaporan cepat jika ditemukan indikasi kerusakan alat agar dapat segera dilakukan tindakan maintenance atau perbaikan.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <h2>Contact Us</h2>
+      <p>Memiliki kendala seputar peminjaman atau butuh informasi lebih lanjut mengenai inventaris laboratorium? Silakan hubungi tim admin kami melalui kontak di bawah ini:</p>
+      
+      <div class="contact-links">
+        <div class="contact-item">
+          <strong>Email Support:</strong>
+          <a href="mailto:weblab.support@gmail.com">weblab.support@gmail.com</a>
+        </div>
+        
+        <div class="contact-item">
+          <strong>WhatsApp Admin:</strong>
+          <!-- Alt 5: Teks Link ke WA -->
+          <a href="https://wa.me/628123456789" target="_blank" rel="noopener noreferrer" class="wa-btn">
+            Chat Admin (+62 812-3456-789)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 WebLab - Teknik Komputer</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/crud.js"></script>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
