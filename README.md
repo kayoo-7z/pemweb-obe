@@ -164,3 +164,7 @@ sequenceDiagram
 - Kredensial sensitif seperti `DB_USER` dan `DB_PASS` pada file `.env` disembunyikan menggunakan `.gitignore`.
 - Repositori publik hanya mengunggah file templat `.env.example`.
 - Aplikasi menggunakan akun basis data khusus berhak akses minimum (`weblab_app`) bukan `root`, serta mengganti kredensial lama yang sempat terekspos.
+
+
+Analisis Temuan Lighthouse & Dampak bagi Pengguna
+Pada audit awal, rasio kontras warna tombol WhatsApp (teks putih di atas latar hijau terang) berada di angka 1,98:1, jauh di bawah ambang batas aksesibilitas WCAG minimal 4,5:1. Kondisi ini berdampak langsung ketika mahasiswa atau asisten lab mengakses WebLab lewat ponsel di ruangan yang terang atau di luar ruangan—tulisan tombol menjadi buram dan sulit terbaca, terlebih bagi pengguna dengan gangguan penglihatan ringan (low vision). Setelah warna latar digelapkan menjadi #0a5c33, rasio kontras meningkat menjadi 8,1:1 sehingga tombol kontak bantuan kini terlihat jelas di berbagai kondisi pencahayaan tanpa mengubah tata letak maupun fungsi utamanya.

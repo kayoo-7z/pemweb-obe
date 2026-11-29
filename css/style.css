@@ -720,3 +720,11 @@ html[data-theme="dark"] #auth-section { background-color: #1e293b; border-color:
 html[data-theme="dark"] #auth-section input { background-color: #0f172a; color: #fff; border-color: #334155; }
 html[data-theme="dark"] #auth-status.ok { color: #86efac; }
 html[data-theme="dark"] #auth-status.fail { color: #fca5a5; }
+
+/* MODUL 14: kontras tombol WhatsApp (1.98:1 -> 8.1:1) */
+.wa-btn {
+  background-color: #0a5c33;
+}
+.wa-btn:hover {
+  background-color: #064e2b;
+}
