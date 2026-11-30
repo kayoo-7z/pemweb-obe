@@ -168,3 +168,31 @@ sequenceDiagram
 
 Analisis Temuan Lighthouse & Dampak bagi Pengguna
 Pada audit awal, rasio kontras warna tombol WhatsApp (teks putih di atas latar hijau terang) berada di angka 1,98:1, jauh di bawah ambang batas aksesibilitas WCAG minimal 4,5:1. Kondisi ini berdampak langsung ketika mahasiswa atau asisten lab mengakses WebLab lewat ponsel di ruangan yang terang atau di luar ruangan—tulisan tombol menjadi buram dan sulit terbaca, terlebih bagi pengguna dengan gangguan penglihatan ringan (low vision). Setelah warna latar digelapkan menjadi #0a5c33, rasio kontras meningkat menjadi 8,1:1 sehingga tombol kontak bantuan kini terlihat jelas di berbagai kondisi pencahayaan tanpa mengubah tata letak maupun fungsi utamanya.
+
+---
+
+## Deployment & Pengujian Akhir (Modul 14)
+
+### URL Staging / Production
+- **Aplikasi Online:** https://weblab-zaskia.infinityfree.io
+
+### Akun Demo (Khusus Penilaian)
+| Peran | Email | Password | Hak Akses |
+|---|---|---|---|
+| Admin | `admin@ubt.ac.id` | `password` | Lihat, Tambah, Edit, dan Hapus data alat |
+| Petugas | `petugas@ubt.ac.id` | `password` | Lihat, Tambah, dan Edit data alat |
+| Viewer | `viewer@ubt.ac.id` | `password` | Hanya melihat daftar inventaris alat |
+
+### Cara Menjalankan Aplikasi
+1. **Lingkungan Lokal (Laragon / XAMPP):**
+   - Clone repositori ini ke direktori web server (misalnya `C:\laragon\www\pemweb-obe`).
+   - Jalankan `composer install` untuk memasang dependensi PHP.
+   - Salin `.env.example` menjadi `.env`, lalu sesuaikan konfigurasi database lokal (`DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`).
+   - Impor skema dan data awal SQL ke MySQL lokal, lalu akses melalui `http://localhost/pemweb-obe/`.
+2. **Lingkungan Online (Production/Staging):**
+   - Panduan lengkap langkah deployment, konfigurasi produksi, dan penanganan kendala hosting tersedia pada dokumen [`docs/deployment.md`](docs/deployment.md).
+
+### Dokumentasi Pengujian & Continuous Integration
+- **Rencana & Hasil Uji (TC-01 s.d. TC-14 + Regression Online):** Lihat [`TEST_PLAN.md`](TEST_PLAN.md).
+- **Catatan Deployment & Checklist:** Lihat [`docs/deployment.md`](docs/deployment.md).
+- **Continuous Integration (CI):** Repositori ini dilengkapi workflow GitHub Actions (`.github/workflows/php-lint.yml`) yang otomatis menjalankan pemeriksaan sintaks (`php -l`) pada seluruh berkas PHP setiap kali terjadi *push* atau *pull request* ke branch `main`.
