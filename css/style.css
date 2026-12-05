@@ -728,3 +728,13 @@ html[data-theme="dark"] #auth-status.fail { color: #fca5a5; }
 .wa-btn:hover {
   background-color: #064e2b;
 }
+
+/* MODUL 15: catatan sumber data */
+.catatan-data {
+  color: var(--color-muted);
+  font-size: 14px;
+  margin-top: var(--spacing-xs);
+}
+html[data-theme="dark"] .catatan-data {
+  color: #cbd5e1;
+}
