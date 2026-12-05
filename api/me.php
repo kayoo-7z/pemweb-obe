@@ -33,6 +33,5 @@ try {
     $user['csrf_token'] = csrfToken();   // supaya halaman yang di-refresh tetap dapat token
     authJson(200, ['success' => true, 'data' => $user]);
 } catch (Throwable $e) {
-    error_log((string)$e);
-    authError(500, 'INTERNAL_SERVER_ERROR', 'Terjadi kesalahan pada server');
+    authServerError($e);
 }

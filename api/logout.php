@@ -30,6 +30,5 @@ try {
 
     authJson(200, ['success' => true, 'message' => 'Logout berhasil']);
 } catch (Throwable $e) {
-    error_log((string)$e);
-    authError(500, 'INTERNAL_SERVER_ERROR', 'Terjadi kesalahan pada server');
+    authServerError($e);
 }

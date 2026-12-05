@@ -71,3 +71,9 @@ function requireCsrf(): void {
         authError(403, 'CSRF_INVALID', 'Permintaan tidak valid (token CSRF salah atau tidak ada)');
     }
 }
+
+// ===== MODUL 15: helper terpusat untuk galat server 500 =====
+function authServerError(Throwable $e): void {
+    error_log((string)$e); // detail hanya ke log server
+    authError(500, 'INTERNAL_SERVER_ERROR', 'Terjadi kesalahan pada server');
+}

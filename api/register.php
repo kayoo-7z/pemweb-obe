@@ -42,9 +42,7 @@ try {
     if ($e->getCode() === '23000') {   // email unik bentrok (race condition)
         authError(409, 'CONFLICT', 'Email sudah terdaftar');
     }
-    error_log((string)$e);
-    authError(500, 'INTERNAL_SERVER_ERROR', 'Terjadi kesalahan pada server');
+    authServerError($e);
 } catch (Throwable $e) {
-    error_log((string)$e);
-    authError(500, 'INTERNAL_SERVER_ERROR', 'Terjadi kesalahan pada server');
+    authServerError($e);
 }

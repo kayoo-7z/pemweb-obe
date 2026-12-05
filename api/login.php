@@ -45,6 +45,5 @@ try {
         ]
     ]);
 } catch (Throwable $e) {
-    error_log((string)$e);                  // detail hanya ke log server
-    authError(500, 'INTERNAL_SERVER_ERROR', 'Terjadi kesalahan pada server');
+    authServerError($e);
 }
